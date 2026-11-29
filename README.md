@@ -1,5 +1,13 @@
 # FIXIT – File Identification & eXtension Inference Tool
 
+## Windows desktop app
+
+Download the Windows ZIP from [GitHub Releases](https://github.com/CrypticFade10/FIXIT/releases), extract it and open **FIXIT.exe**. Choose a folder, review the proposed extension changes, and apply selected renames.
+
+See the [desktop guide](desktop/README.md) for detection, logging, and build instructions.
+
+## Original Python command-line tool
+
 `fixit` is a high-accuracy, signature-based file repair utility. It recursively scans folders, detects file types using magic bytes and ISO BMFF brands, and corrects missing or incorrect extensions at scale.
 
 Runs on Windows 11 (and any OS with Python 3). No dependencies.
@@ -55,12 +63,12 @@ TTF, OTF, WOFF, WOFF2
 
 ## Usage
 
-Place `fixit.py` in the directory you want to process, or run it from any path.
+Place `FIXIT.py` in the directory you want to process, or run it from any path.
 
 ### Command Line
 
 ```sh
-python fixit.py
+python FIXIT.py
 ```
 
 The script will:

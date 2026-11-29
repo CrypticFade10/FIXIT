@@ -1,0 +1,44 @@
+name: Publish FIXIT Desktop
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - desktop/Version.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fixit-desktop-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and package
+        shell: pwsh
+        run: |
+          ./desktop/Build.ps1
+          $version = (Get-Content -LiteralPath desktop/Version.txt -Raw).Trim()
+          $package = "FIXIT-Desktop-v$version.zip"
+          Compress-Archive -LiteralPath desktop/FIXIT.exe,desktop/README.md -DestinationPath $package
+          Add-Content -LiteralPath $env:GITHUB_ENV -Value @("FIXIT_TAG=v$version", "FIXIT_PACKAGE=$package")
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:FIXIT_TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            Write-Host "Release $env:FIXIT_TAG already exists."
+            exit 0
+          }
+          gh release create $env:FIXIT_TAG $env:FIXIT_PACKAGE --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "FIXIT Desktop $env:FIXIT_TAG" --notes-file desktop/ReleaseNotes.md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
