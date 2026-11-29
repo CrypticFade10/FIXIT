@@ -1,5 +1,7 @@
 # FIXIT – File Identification & eXtension Inference Tool
 
+Can be used for fixing issues with exports such as Cellebrite Physical Analyser where file extensions are not attached to media files during export.
+
 ## Windows desktop app
 
 Download the Windows ZIP from [GitHub Releases](https://github.com/CrypticFade10/FIXIT/releases), extract it and open **FIXIT.exe**. Choose a folder, review the proposed extension changes, and apply selected renames.
